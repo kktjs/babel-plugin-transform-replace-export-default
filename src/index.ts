@@ -1,16 +1,16 @@
-import { PluginObj, PluginPass } from '@babel/core';
+import type { PluginAPI, PluginObject, PluginPass } from '@babel/core';
 
 export type Options = {
   removeExportDefault?: boolean;
 }
 
-export default function defaultExportReplace(): PluginObj<PluginPass> {
+export default function defaultExportReplace(_api: PluginAPI): PluginObject {
   return {
     name: 'transform-replace-export-default',
     visitor: {
-      ExportDefaultDeclaration(path, state) {
+      ExportDefaultDeclaration(path, state: PluginPass<Options>) {
         const declaration = path.node.declaration;
-        const { removeExportDefault } = state.opts as Options;
+        const { removeExportDefault } = state.opts;
         if (removeExportDefault) {
           declaration.type === 'Identifier' ? path.remove() : path.replaceWith(declaration);
           return;

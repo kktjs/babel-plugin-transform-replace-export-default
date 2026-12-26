@@ -1,7 +1,7 @@
-import { transformSync } from '@babel/core';
+import { transformSync, type InputOptions } from '@babel/core';
 import plugin from '../src';
 
-const defaultBabelOptions = {
+const defaultBabelOptions: InputOptions = {
   presets: [],
   plugins: [plugin],
 };
@@ -47,7 +47,7 @@ test(`Case 03`, () => {
 });
 
 test(`Case options remove export default 01`, () => {
-  const babelOptions = {
+  const babelOptions: InputOptions = {
     ...defaultBabelOptions, plugins: [[plugin, {
       removeExportDefault: true,
     }]]
@@ -59,7 +59,7 @@ test(`Case options remove export default 01`, () => {
 });
 
 test(`Case options remove export default 02`, () => {
-  const babelOptions = {
+  const babelOptions: InputOptions = {
     ...defaultBabelOptions, plugins: [
       [plugin, { removeExportDefault: true }]
     ]
@@ -72,7 +72,7 @@ test(`Case options remove export default 02`, () => {
 
 
 test(`Case options remove export default 03`, () => {
-  const babelOptions = {
+  const babelOptions: InputOptions = {
     ...defaultBabelOptions, plugins: [
       [plugin, { removeExportDefault: true }]
     ]
@@ -84,7 +84,7 @@ test(`Case options remove export default 03`, () => {
 });
 
 test(`Case options remove export default 04`, () => {
-  const babelOptions = {
+  const babelOptions: InputOptions = {
     ...defaultBabelOptions, plugins: [
       [plugin, { removeExportDefault: true }]
     ]
@@ -96,7 +96,7 @@ test(`Case options remove export default 04`, () => {
 });
 
 test(`Case options remove export default 05`, () => {
-  const babelOptions = {
+  const babelOptions: InputOptions = {
     ...defaultBabelOptions, plugins: [
       [plugin, { removeExportDefault: true }]
     ]
