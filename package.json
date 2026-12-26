@@ -40,6 +40,6 @@
     "jest-environment-jsdom": "^29.7.0",
     "ts-jest": "^29.4.15",
     "tsbb": "^4.1.5",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.0"
   }
 }
