@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>0/15</span>
+                <span class='fraction'>15/15</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/8</span>
+                <span class='fraction'>8/8</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/2</span>
+                <span class='fraction'>2/2</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>0/15</span>
+                <span class='fraction'>15/15</span>
             </div>
         
             
@@ -61,7 +61,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line low'></div>
+    <div class='status-line high'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -104,31 +104,31 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">6x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -139,31 +139,31 @@ export type Options = {
   removeExportDefault?: boolean;
 }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >export default function <span class="fstat-no" title="function not covered" >d</span>efaultExportReplace(</span>_api: PluginAPI): PluginObject {
-<span class="cstat-no" title="statement not covered" >  return {</span>
+export default function defaultExportReplace(_api: PluginAPI): PluginObject {
+  return {
     name: 'transform-replace-export-default',
     visitor: {
-<span class="fstat-no" title="function not covered" >      ExportDefaultDeclaration(</span>path, state: PluginPass&lt;Options&gt;) {
-        const declaration = <span class="cstat-no" title="statement not covered" >path.node.declaration;</span>
-        const { removeExportDefault } = <span class="cstat-no" title="statement not covered" >state.opts;</span>
-<span class="cstat-no" title="statement not covered" >        <span class="missing-if-branch" title="if path not taken" >I</span>if (removeExportDefault) {</span>
-<span class="cstat-no" title="statement not covered" >          declaration.type === 'Identifier' ? path.remove() : path.replaceWith(declaration);</span>
-<span class="cstat-no" title="statement not covered" >          return;</span>
+      ExportDefaultDeclaration(path, state: PluginPass&lt;Options&gt;) {
+        const declaration = path.node.declaration;
+        const { removeExportDefault } = state.opts;
+        if (removeExportDefault) {
+          declaration.type === 'Identifier' ? path.remove() : path.replaceWith(declaration);
+          return;
         }
 &nbsp;
-<span class="cstat-no" title="statement not covered" >        if (declaration.type === 'ClassDeclaration' || declaration.type === 'FunctionDeclaration') {</span>
+        if (declaration.type === 'ClassDeclaration' || declaration.type === 'FunctionDeclaration') {
           // @ts-ignore
-<span class="cstat-no" title="statement not covered" >          path.node.type = 'ReturnStatement';</span>
+          path.node.type = 'ReturnStatement';
           // @ts-ignore
-<span class="cstat-no" title="statement not covered" >          path.node.argument = declaration;</span>
-<span class="cstat-no" title="statement not covered" >          path.replaceWith(path.node);</span>
-        } else <span class="cstat-no" title="statement not covered" ><span class="missing-if-branch" title="if path not taken" >I</span>if (declaration.type === 'Identifier') {</span>
+          path.node.argument = declaration;
+          path.replaceWith(path.node);
+        } else if (declaration.type === 'Identifier') {
           // declaration.name = `return ${declaration.name}`;
           // @ts-ignore
-<span class="cstat-no" title="statement not covered" >          path.node.type = 'ReturnStatement';</span>
+          path.node.type = 'ReturnStatement';
           // @ts-ignore
-<span class="cstat-no" title="statement not covered" >          path.node.argument = declaration;</span>
-<span class="cstat-no" title="statement not covered" >          path.replaceWith(path.node);</span>
+          path.node.argument = declaration;
+          path.replaceWith(path.node);
         }
       },
     },
@@ -175,7 +175,7 @@ export type Options = {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-26T05:12:07.607Z
+                at 2026-12-26T09:15:21.523Z
             </div>
         <script src="prettify.js"></script>
         <script>
