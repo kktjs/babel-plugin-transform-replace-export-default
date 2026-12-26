@@ -3,7 +3,8 @@
   "compilerOptions": {
     "allowJs": true,
     "module": "commonjs",
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    "types": ["jest"]
   },
   "include": ["src/**/*", "test/**/*"]
 }
