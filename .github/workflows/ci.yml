@@ -78,8 +78,6 @@ jobs:
 
             ${{ steps.changelog.outputs.changelog }}
 
-      - run: npm publish
+      - run: npm publish --access public --provenance
         name: 📦 babel-plugin-transform-replace-export-default publish to NPM
         continue-on-error: true
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
