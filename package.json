@@ -8,8 +8,8 @@
   "scripts": {
     "watch": "tsbb watch",
     "build": "tsbb build",
-    "test": "jest --watchAll=false",
-    "coverage": "npm run build && jest --coverage --bail --watchAll=false",
+    "test": "tsbb test",
+    "coverage": "npm run build && tsbb test --coverage --bail",
     "start": "idoc --watch",
     "doc": "idoc"
   },
@@ -41,5 +41,18 @@
     "ts-jest": "^29.4.15",
     "tsbb": "^4.1.5",
     "typescript": "^5.9.3"
+  },
+  "jest": {
+    "transform": {
+      "^.+\\.(js|jsx|mjs|cjs|ts|tsx)$": [
+        "ts-jest",
+        {
+          "tsconfig": "tsconfig.jest.json"
+        }
+      ]
+    },
+    "transformIgnorePatterns": [
+      "/node_modules/(?!(@babel|js-tokens|obug|verkit|import-meta-resolve)/)"
+    ]
   }
 }
